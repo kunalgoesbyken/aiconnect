@@ -295,3 +295,14 @@ test('a search finds the pages with some of its words, and a long page\'s passag
   expect(toolText(none)).toBe('No post or page matches "croissant lamination". Try other words.');
   await client.close();
 });
+
+// Burmese, Hindi, Bengali, Tamil and Thai write their vowels as combining marks, and the search cut each word at its
+// marks, so a Burmese query of three words, two of them on the page, found nothing.
+test('a search keeps the combining marks of a word, so a Burmese query finds a page with two words', async () => {
+  const client = await mcpClient();
+  const [page] = JSON.parse(toolText(
+    await client.callTool({ name: 'search_posts', arguments: { query: 'အတန်း ပယ်ဖျက် မူဝါဒ' } }),
+  ));
+  expect(page.title).toBe('အတန်း မေးခွန်းများ');
+  await client.close();
+});

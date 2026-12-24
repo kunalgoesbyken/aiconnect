@@ -40,6 +40,9 @@ questions="$(for n in $(seq 1 200); do
 done)"
 wp post create --post_type=page --post_status=publish --post_title='Class questions' \
   --post_content="$questions<!-- wp:paragraph --><p>Can I get a refund? Cancel up to 48 hours before a class for a full refund.</p><!-- /wp:paragraph -->"
+# A page in Burmese, whose vowels are combining marks, that holds two of the three words of a query.
+wp post create --post_type=page --post_status=publish --post_title='အတန်း မေးခွန်းများ' \
+  --post_content='<!-- wp:paragraph --><p>အတန်း မစမီ ၄၈ နာရီအလို ပယ်ဖျက်ပါက ငွေအပြည့် ပြန်အမ်းပါမည်။</p><!-- /wp:paragraph -->'
 wp post create --post_type=page --post_status=publish --post_name=ask --post_title='Ask the club' \
   --post_content='[aiconnect_chat variant="inline" heading="Ask the club"]'
 wp post create --post_type=page --post_status=publish --post_name=ask-block --post_title='Ask with the block' \
